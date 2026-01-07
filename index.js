@@ -1,4 +1,5 @@
-require("dotenv").config();
+if (process.env.NODE_ENV !== "production") {
+}
 const { Client, GatewayIntentBits } = require("discord.js");
 
 const client = new Client({
@@ -31,6 +32,7 @@ client.on("messageCreate", async message => {
   }
 });
 
-
+console.log("TOKEN EXISTS:", !!process.env.TOKEN);
+console.log("TOKEN LENGTH:", process.env.TOKEN?.length);
 
 client.login(process.env.TOKEN);
